@@ -28,4 +28,60 @@ public class Quest {
         AssignedHero = null;
         IsCompleted = false;
     }
+
+    public bool TryAssign(Hero hero) {
+        if (IsCompleted) {
+            return false;
+        }
+        if (AssignedHero != null) {
+            return false;
+        }
+        if (!hero.IsAlive()) {
+            return false;
+        }
+        if (hero.Health < MinHealth) {
+            return false;
+        }
+
+        AssignedHero = hero;
+        return true;
+    }
+
+    public bool TryComplete() {
+        if (IsCompleted) {
+            return false;
+        }
+
+        Hero? hero = AssignedHero;
+        if (hero == null) {
+            return false;
+        }
+        if (!hero.IsAlive()) {
+            return false;
+        }
+        if (hero.Health < MinHealth) {
+            return false;
+        }
+        if (!hero.CanGainExperience(Reward)) {
+            return false;
+        }
+
+        hero.GainExperience(Reward);
+        IsCompleted = true;
+        return true;
+    }
+
+    public string GetInfo() {
+        string heroText = "не назначен";
+        if (AssignedHero != null) {
+            heroText = AssignedHero.Name;
+        }
+
+        string doneText = "нет";
+        if (IsCompleted) {
+            doneText = "да";
+        }
+
+        return $"№{Id} «{Title}»: исполнитель {heroText}, выполнено: {doneText}";
+    }
 }

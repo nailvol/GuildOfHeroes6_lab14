@@ -22,4 +22,26 @@ public class QuestBoard {
         }
         return null;
     }
+
+    public bool TryAssign(int questId, string heroName) {
+        Quest? quest = FindQuest(questId);
+        if (quest == null) {
+            return false;
+        }
+
+        Hero? hero = _guild.FindHeroByName(heroName);
+        if (hero == null) {
+            return false;
+        }
+
+        return quest.TryAssign(hero);
+    }
+
+    public bool TryComplete(int questId) {
+        Quest? quest = FindQuest(questId);
+        if (quest == null) {
+            return false;
+        }
+        return quest.TryComplete();
+    }
 }
